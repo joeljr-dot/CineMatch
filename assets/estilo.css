@@ -1,0 +1,107 @@
+/* Estilos locais. As escolhas de cor do Streamlit estão em .streamlit/config.toml. */
+:root { --vermelho:#ff5968; --dourado:#ffd491; --suave:#bcb9c5;
+        --foto:url("data:image/jpeg;base64,FOTO_LOCAL"); }
+.stApp { background:#100f14; }
+.stMainBlockContainer { max-width:1420px; padding:2.6rem 4.5% 3rem; }
+[data-testid="stHeader"] { background:transparent; height:2.4rem; }
+.capa { position:relative; padding:25px 32px 26px; overflow:hidden; border-radius:18px;
+        background:linear-gradient(90deg,#211a23 2%,#211a23f2 29%,#15101888 57%,#0d0d1208),
+                   var(--foto) right 75% / 76% auto no-repeat,#1f1821;
+        box-shadow:inset 0 0 0 1px #ffffff0b; }
+.marca {display:flex;align-items:center;font-weight:800;letter-spacing:-.75px;font-size:23px;}
+.marca span {color:var(--vermelho);}
+.marca i {display:inline-grid;place-content:center;background:var(--vermelho);
+          width:30px;height:25px;margin-right:10px;border-radius:7px;transform:skewX(-9deg);}
+.marca i::after {content:"";border-left:10px solid #19131b;border-top:6px solid transparent;
+                 border-bottom:6px solid transparent;margin-left:3px;}
+.capa h1 {font-size:clamp(31px,3.5vw,49px); line-height:1.08;letter-spacing:-1.7px;
+          font-weight:750;padding:17px 0 7px;color:#fffaf4;}
+.capa p {color:#e0dce1;font-size:16px;margin:0;max-width:62%;line-height:1.4;}
+.acervo {position:absolute;right:24px;top:24px;background:#100f14bc;padding:6px 13px;
+         color:#eee9e6;border-radius:24px;font-size:13px;}
+.st-key-filtros {gap:14px; padding:4px 0 7px;}
+.st-key-filtros [data-testid="stWidgetLabel"] p {font-weight:550;font-size:14px;color:#e0dce5;}
+.st-key-filtros button p {font-weight:550;}
+.st-key-filtros [data-testid="stButton"] button, .st-key-filtros [data-testid="stPopover"] button
+ {min-height:44px;border-radius:10px;}
+.st-key-filtros [data-testid="stBaseButton-primary"] {background-color:#d62a43;border-color:#d62a43;}
+.st-key-filtros [data-testid="stBaseButton-primary"]:hover {background-color:#ea3d54;}
+.cabecalho {display:flex;align-items:center;justify-content:space-between;margin:4px 0 16px;gap:10px;}
+.cabecalho h2 {font-size:25px;line-height:1.15;letter-spacing:-.65px;padding:0;}
+.cabecalho span {font-size:14px;color:var(--suave);}
+.grade {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:12px;}
+.filme {display:flex;flex-direction:column;overflow:hidden;background:#1c1b21;
+        border:1px solid #302e38;border-radius:14px;}
+.poster {position:relative;aspect-ratio:2/3;background:var(--foto) center center/cover;}
+.alternativa {position:absolute;top:32%;text-align:center;width:100%;font-size:17px;
+              font-weight:bold;color:#fdc4a5;}
+.foto {position:absolute;inset:0;background-size:cover;background-position:center;}
+.posicao,.nota {position:absolute;top:10px;padding:4px 9px;font-size:13px;line-height:1.35;
+                background:#121118e8;border-radius:7px;font-variant-numeric:tabular-nums;}
+.posicao {left:10px;color:white;}
+.nota {right:10px;color:var(--dourado);}
+.ficha {display:flex;flex:1;flex-direction:column;padding:16px;}
+.pontos {color:#ff8793;font-size:13px;font-weight:650;}
+.trilho {height:4px;background:#413741;border-radius:6px;margin:7px 0 14px;}
+.trilho div {height:100%;border-radius:inherit;background:var(--vermelho);}
+.ficha h3 {font-size:20px;line-height:1.16;letter-spacing:-.35px;padding:0 0 7px;}
+.metadados,.generos,.motivo {color:var(--suave);font-size:13px;line-height:1.48;}
+.generos {margin:4px 0 12px;color:#ebc395;}
+.ficha p {font-size:14px;line-height:1.52;color:#e0dee5;margin:0 0 16px;}
+.motivo {padding-top:12px;margin-top:auto;border-top:1px solid #37353e;}
+.motivo b {display:block;color:#ff98a0;margin-bottom:4px;}
+.grade.unico {display:block;}
+.unico .filme {display:grid;grid-template-columns:minmax(150px,22%) 1fr;}
+.unico .ficha {padding:clamp(18px,3vw,40px);justify-content:center;}
+.unico .ficha h3 {font-size:27px;}
+.unico .motivo {margin-top:4px;}
+@media(max-width:1120px) {
+  .grade {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .st-key-filtros [data-testid="stHorizontalBlock"] [data-testid="stColumn"] {min-width:26%;}
+  .capa p {max-width:73%;}
+}
+@media(max-width:760px) {
+  .stMainBlockContainer {padding:2.6rem 4% 2rem;}
+  .capa {padding:20px;background-size:auto,cover;}
+  .capa p {font-size:14px;max-width:90%;}
+  .acervo {display:none;}
+  .grade {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .st-key-filtros [data-testid="stHorizontalBlock"] [data-testid="stColumn"]
+    {min-width:calc(50% - 10px);flex:1 1 calc(50% - 10px);}
+  .ficha {padding:13px;}
+  .cabecalho h2 {font-size:21px;}
+  .cabecalho span {font-size:12px;}
+}
+@media(max-width:540px) {
+  .grade {display:flex;flex-direction:column;gap:15px;}
+  .filme,.unico .filme {display:grid;grid-template-columns:33% 1fr;align-items:start;}
+  .ficha,.unico .ficha {padding:13px;}
+  .ficha h3,.unico .ficha h3 {font-size:18px;}
+  .posicao,.nota {font-size:11px;top:5px;padding:3px 5px;}
+  .posicao {left:5px;}.nota {right:5px;}
+  .alternativa {font-size:14px;}
+  .ficha p,.motivo {font-size:13px;}
+  .cabecalho {flex-wrap:wrap;}
+}
+.capa h1,.cabecalho h2,.ficha h3 {margin:0;}
+@media(min-width:761px) and (max-width:1120px) {
+  .st-key-filtros [data-testid="stHorizontalBlock"]:has([data-testid="stButton"]) [data-testid="stColumn"] {min-width:12%;}
+}
+@media(max-width:430px) {
+  .st-key-filtros [data-testid="stButton"] button,.st-key-filtros [data-testid="stPopover"] button {padding:6px 4px;}
+  .st-key-filtros button p {font-size:13px;}
+}
+@media(max-width:540px) {
+  .filme,.unico .filme {grid-template-rows:auto auto auto auto 1fr auto auto;
+    grid-template-columns:35% 1fr;column-gap:12px;padding:12px;}
+  .ficha,.unico .ficha {display:contents;}
+  .poster {grid-area:1/1/6/2;border-radius:8px;overflow:hidden;}
+  .pontos {grid-area:1/2;font-size:12px;}
+  .trilho {grid-area:2/2;}
+  .ficha h3 {grid-area:3/2;}
+  .metadados {grid-area:4/2;}
+  .generos {grid-area:5/2;margin-bottom:0;}
+  .ficha p {grid-area:6/1/7/3;margin:12px 0;}
+  .motivo {grid-area:7/1/8/3;}
+  .st-key-generos [data-baseweb="tag"] span {font-size:13px;}
+}
